@@ -1,0 +1,252 @@
+/* ============================================
+   포스터 상세
+   ============================================ */
+
+.poster-detail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+}
+
+.poster-detail-embedded {
+  position: relative;
+  inset: auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pd-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--side-pad) !important;
+  padding-right: var(--side-pad) !important;
+}
+
+.pd-header-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.pd-breadcrumb-shell {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.poster-detail-embedded .pd-breadcrumb-shell {
+  max-width: none;
+}
+
+.pd-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: nowrap;
+  min-height: var(--section-bar-height);
+  padding: 0;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.pd-breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.pd-breadcrumb-back img {
+  width: 20px;
+  height: 20px;
+}
+
+.pd-breadcrumb-back:hover {
+  background: rgba(12, 26, 46, 0.04);
+  transform: translateY(-1px);
+}
+
+.pd-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  gap: 8px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 3;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.pd-breadcrumb-trail span {
+  flex-shrink: 0;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pd-breadcrumb-sep {
+  color: rgba(12, 26, 46, 0.28);
+}
+
+.pd-breadcrumb-current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1 !important;
+  color: var(--text-primary);
+}
+
+/* 콘텐츠 */
+.pd-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.pd-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  min-height: 0;
+  max-width: 1560px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.poster-detail-embedded .pd-content {
+  max-width: none;
+  height: 100%;
+}
+
+/* 이미지 영역 */
+.pd-image-area {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+
+.pd-image-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pd-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pd-image-fallback {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.pd-image-fallback span:first-child {
+  font-size: 3rem;
+}
+
+/* 정보 영역 */
+.pd-info {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 70px;
+  gap: 0;
+  background: #ffffff;
+  text-align: justify;
+}
+
+.pd-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pd-source-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid rgba(0, 180, 255, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+
+.pd-source-sep {
+  color: var(--text-muted);
+}
+
+.pd-source-booth {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.pd-title {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.pd-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+.pd-description-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.pd-description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  word-break: keep-all;
+}

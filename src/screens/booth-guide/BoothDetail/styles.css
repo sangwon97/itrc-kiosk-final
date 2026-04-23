@@ -1,0 +1,399 @@
+/* ============================================
+   부스 상세
+   ============================================ */
+
+.booth-detail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+}
+
+.booth-detail-embedded {
+  position: relative;
+  inset: auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.bd-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--side-pad) !important;
+  padding-right: var(--side-pad) !important;
+}
+
+.bd-header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bd-breadcrumb-shell {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.booth-detail-embedded .bd-breadcrumb-shell {
+  max-width: none;
+}
+
+.bd-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: nowrap;
+  min-height: var(--section-bar-height);
+  padding: 0;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.bd-breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.bd-breadcrumb-back img {
+  width: 20px;
+  height: 20px;
+}
+
+.bd-breadcrumb-back:hover {
+  background: rgba(12, 26, 46, 0.04);
+  transform: translateY(-1px);
+}
+
+.bd-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  gap: 8px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 3;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.bd-breadcrumb-trail span {
+  flex-shrink: 0;
+  font-size: inherit;
+  line-height: 3;
+  white-space: nowrap;
+}
+
+.bd-breadcrumb-sep {
+  color: rgba(12, 26, 46, 0.28);
+}
+
+.bd-breadcrumb-current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1 !important;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+/* 콘텐츠 */
+.bd-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bd-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: var(--content-max-narrow);
+  margin: 0 auto;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+}
+
+.booth-detail-embedded .bd-content {
+  max-width: none;
+}
+
+/* 히어로 */
+.bd-hero {
+  flex-shrink: 0;
+  z-index: 3;
+  padding: 32px var(--side-pad) 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.bd-sections {
+  flex: 1;
+  min-height: 0;
+}
+
+.bd-hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--cat-accent-color, var(--cat-color, var(--accent)));
+  border-radius: 0 4px 4px 0;
+}
+
+.bd-hero-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--cat-bg-color, color-mix(in srgb, var(--cat-color, var(--accent)) 15%, transparent));
+  border: 1px solid var(--cat-border-color, color-mix(in srgb, var(--cat-color, var(--accent)) 40%, transparent));
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cat-accent-color, var(--cat-color, var(--accent)));
+  margin-bottom: 16px;
+  margin-left: 16px;
+}
+
+.bd-hero-name {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  padding-left: 16px;
+  margin-bottom: 12px;
+}
+
+.bd-hero-univ {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 16px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.bd-univ-icon {
+  font-size: 1.1rem;
+}
+
+/* 섹션 */
+.bd-section {
+  padding: 24px var(--side-pad);
+  border-bottom: 1px solid var(--border);
+}
+
+.bd-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.bd-section-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+/* 포스터 카드 */
+.bd-posters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bd-poster-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: left;
+}
+
+.bd-poster-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  transform: translateX(4px);
+}
+
+.bd-poster-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+  font-family: monospace;
+}
+
+.bd-poster-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bd-poster-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.bd-poster-preview {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.bd-poster-arrow {
+  font-size: 1rem;
+  color: var(--text-muted);
+  transition: all var(--transition-base);
+}
+
+.bd-poster-card:hover .bd-poster-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+/* 센터 소개 */
+.bd-center-intro {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bd-center-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.bd-center-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(12, 26, 46, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: #24425f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.bd-center-btn:hover {
+  background: rgba(12, 26, 46, 0.07);
+}
+
+.bd-single-poster {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.bd-single-poster-title {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.bd-single-poster-image-shell {
+  overflow: hidden;
+  background: rgba(12, 26, 46, 0.04);
+  border: 1px solid var(--border);
+}
+
+.bd-single-poster-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bd-single-poster-description {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.72;
+  white-space: pre-line;
+}
+
+/* 빈 상태 */
+.bd-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  padding: 60px;
+}
+
+.bd-empty span {
+  font-size: 3rem;
+}

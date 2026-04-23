@@ -1,0 +1,347 @@
+/* ============================================
+   연구센터 소개
+   ============================================ */
+
+.center-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+}
+
+.center-info-embedded {
+  position: relative;
+  inset: auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ci-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--side-pad) !important;
+  padding-right: var(--side-pad) !important;
+}
+
+.ci-header-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ci-breadcrumb-shell {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.center-info-embedded .ci-breadcrumb-shell {
+  max-width: none;
+}
+
+/* 콘텐츠 */
+.ci-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.ci-content {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--content-max-narrow);
+  margin: 0 auto;
+  width: 100%;
+  min-height: 100%;
+}
+
+.center-info-embedded .ci-content {
+  max-width: none;
+}
+
+/* 히어로 */
+.ci-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px var(--side-pad);
+  background: linear-gradient(135deg, var(--bg-card), transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.ci-hero-icon {
+  font-size: 3rem;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.ci-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ci-hero-name {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.ci-hero-univ {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.ci-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: nowrap;
+  min-height: var(--section-bar-height);
+  padding: 0;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.ci-breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.ci-breadcrumb-back img {
+  width: 20px;
+  height: 20px;
+}
+
+.ci-breadcrumb-back:hover {
+  background: rgba(12, 26, 46, 0.04);
+  transform: translateY(-1px);
+}
+
+.ci-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  gap: 8px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.ci-breadcrumb-trail span {
+  flex-shrink: 0;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ci-breadcrumb-sep {
+  color: rgba(12, 26, 46, 0.28);
+}
+
+.ci-breadcrumb-current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1 !important;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+/* 섹션 */
+.ci-section {
+  padding: 24px var(--side-pad);
+  border-bottom: 1px solid var(--border);
+}
+
+.ci-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* 소개 카드 */
+.ci-intro-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.ci-intro-text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+/* FAQ */
+.ci-faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ci-faq-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.ci-faq-item:hover {
+  transform: translateY(-2px);
+}
+
+.ci-faq-open {
+  border-color: var(--border);
+}
+
+.ci-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+}
+
+.ci-faq-q:hover {
+  background: #ffffff;
+}
+
+.ci-faq-q-main {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+}
+
+.ci-faq-num {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #2e6f9f;
+  background: rgba(121, 168, 202, 0.12);
+  border: 1px solid rgba(121, 168, 202, 0.22);
+  padding: 4px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  font-family: monospace;
+}
+
+.ci-faq-question {
+  flex: 1;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0c1a2e;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.ci-faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #35506f;
+  flex-shrink: 0;
+  transition: color var(--transition-base);
+}
+
+.ci-faq-open .ci-faq-chevron {
+  color: #2e6f9f;
+}
+
+.ci-faq-a {
+  display: flex;
+  gap: 14px;
+  padding: 0 22px 22px;
+  border-top: 1px solid var(--border);
+  background: rgba(121, 168, 202, 0.10);
+  animation: fadeIn 0.2s ease;
+}
+
+.ci-faq-a-badge {
+  padding-top: 18px;
+  flex-shrink: 0;
+}
+
+.ci-faq-a-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2e6f9f;
+  border: 1px solid rgba(121, 168, 202, 0.28);
+  padding: 4px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  height: fit-content;
+  font-family: monospace;
+}
+
+.ci-faq-answer {
+  flex: 1;
+  margin: 0;
+  padding-top: 18px;
+  font-size: 0.95rem;
+  color: #3d5a80;
+  line-height: 1.7;
+  word-break: keep-all;
+}

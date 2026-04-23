@@ -1,0 +1,24 @@
+{
+  "name": "itrc-kiosk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate:navmesh": "node scripts/generate-navmesh-grid.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "swiper": "^12.1.3",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^6.0.0"
+  }
+}
